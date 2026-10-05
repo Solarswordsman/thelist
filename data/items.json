@@ -343,6 +343,7 @@
 			}
 		],
 		"hype": 3,
+		"status": "playing",
 		"added": "2026-09-12"
 	},
 	{
@@ -376,6 +377,7 @@
 			}
 		],
 		"hype": 2,
+		"status": "playing",
 		"notes": "physical edition slips to oct 15; digital is the 24th.",
 		"added": "2026-09-12"
 	},
