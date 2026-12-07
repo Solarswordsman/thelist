@@ -30,7 +30,7 @@ describe("views", () => {
 			["beaten", "completed"], ["beaten-later", "completed"], ["quit", "dropped"], ["show", "upcoming"], ["someday", "upcoming"],
 		]);
 		expect(viewOf(entries[3])).toBe("backlog");
-		expect(countByView(entries)).toEqual({ upcoming: 5, backlog: 1, done: 3 });
+		expect(countByView(entries)).toEqual({ now: 0, upcoming: 5, backlog: 1, done: 3 });
 	});
 });
 
@@ -72,6 +72,22 @@ describe("runQuery", () => {
 		]);
 		expect(ids(q({ view: "done", desc: true }))).toEqual(["beaten", "quit", "beaten-later"]);
 		expect(ids(q({ view: "done", sort: "hype" }))).toEqual(["beaten-later", "beaten", "quit"]);
+	});
+});
+
+describe("now view", () => {
+	const extra = toEntries([
+		mk({ id: "on-it", date: "2026-01-01", status: "playing" }),
+		mk({ id: "early", date: "2026-12-01", status: "playing" }),
+	], T);
+	const all = [...entries, ...extra];
+	it("lists playing items without removing them from their home view", () => {
+		expect(runQuery(all, q({ view: "now" })).flatMap((g) => g.entries.map((e) => e.item.id))).toEqual(["on-it", "early"]);
+		expect(runQuery(all, q({ view: "backlog" })).flatMap((g) => g.entries.map((e) => e.item.id))).toContain("on-it");
+		expect(countByView(all)).toEqual({ now: 2, upcoming: 5, backlog: 3, done: 3 });
+	});
+	it("is linkable", () => {
+		expect(queryFromParams(new URLSearchParams("view=now")).view).toBe("now");
 	});
 });
 

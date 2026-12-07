@@ -68,8 +68,12 @@ export interface Item {
 	rating?: number;
 }
 
-/** The three top-level views. */
-export const VIEWS = ["upcoming", "backlog", "done"] as const;
+/**
+ * The top-level views, in tab order. upcoming / backlog / done partition every
+ * item; "now" is a synthetic cross-cut of whatever is `status: "playing"`
+ * (mid-game, mid-season…), which also still shows in its home view.
+ */
+export const VIEWS = ["now", "upcoming", "backlog", "done"] as const;
 export type View = typeof VIEWS[number];
 
 export const SORTS = ["date", "title", "added", "hype"] as const;

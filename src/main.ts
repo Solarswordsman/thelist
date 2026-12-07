@@ -81,13 +81,13 @@ toolbarEl.addEventListener("input", (ev) => {
 	searchTimer = setTimeout(() => update({ q: t.value.trim() }, { focusSearch: true }), 120);
 });
 
-// Keyboard: "/" focuses search, Esc clears it, "u"/"b"/"d" switch views.
+// Keyboard: "/" focuses search, Esc clears it, "n"/"u"/"b"/"d" switch views.
 document.addEventListener("keydown", (ev) => {
 	const inField = (ev.target as HTMLElement).matches("input, select, textarea");
 	if (ev.key === "/" && !inField) { ev.preventDefault(); $<HTMLInputElement>("#search").focus(); }
 	else if (ev.key === "Escape" && inField) { update({ q: "" }); $<HTMLInputElement>("#search").blur(); }
 	else if (!inField && !ev.metaKey && !ev.ctrlKey) {
-		const views: Record<string, View> = { u: "upcoming", b: "backlog", d: "done" };
+		const views: Record<string, View> = { n: "now", u: "upcoming", b: "backlog", d: "done" };
 		if (views[ev.key]) update({ view: views[ev.key] });
 		else if (ev.key === "r") update({ ...DEFAULT_QUERY, view: query.view });
 	}

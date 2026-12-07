@@ -24,6 +24,8 @@ are fine but worth flagging; Xbox exclusives are effectively "PC" for him when t
 - **upcoming**: release window not yet fully passed (or TBA). Default view, grouped by
   month / quarter / year / TBA, firm dates before vague ones.
 - **backlog**: released (derived from date) or `status: "playing"`.
+- **now**: synthetic, not a partition: every `status: "playing"` item, which *also* stays in
+  backlog. Named for any media, not just games.
 - **done**: `status: "completed"` or `"dropped"`. Grouped by month *finished* (`completed`),
   newest first; the "hype" sort becomes "rating" there.
 

@@ -32,8 +32,8 @@ export function toEntries(items: Item[], today: number): Entry[] {
 	});
 }
 
-/** Which view an entry belongs to. */
-export function viewOf(e: Entry): View {
+/** Which partitioning view an entry lives in (never "now"; see inView). */
+export function viewOf(e: Entry): Exclude<View, "now"> {
 	switch (e.status) {
 		case "upcoming": return "upcoming";
 		case "completed":
@@ -42,14 +42,19 @@ export function viewOf(e: Entry): View {
 	}
 }
 
+/** Whether an entry shows in a view: its home view, plus "now" while in progress. */
+export function inView(e: Entry, view: View): boolean {
+	return view === "now" ? e.status === "playing" : viewOf(e) === view;
+}
+
 export function countByView(entries: Entry[]): Record<View, number> {
-	const counts = { upcoming: 0, backlog: 0, done: 0 };
-	for (const e of entries) counts[viewOf(e)]++;
+	const counts: Record<View, number> = { now: 0, upcoming: 0, backlog: 0, done: 0 };
+	for (const e of entries) for (const v of VIEWS) if (inView(e, v)) counts[v]++;
 	return counts;
 }
 
 export function matches(e: Entry, q: Query): boolean {
-	if (viewOf(e) !== q.view) return false;
+	if (!inView(e, q.view)) return false;
 	if (q.platforms.length && !q.platforms.some((p) => e.item.platforms.includes(p))) return false;
 	if (q.types.length && !q.types.includes(e.item.type)) return false;
 	if (q.q) {

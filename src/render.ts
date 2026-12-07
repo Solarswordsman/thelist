@@ -13,7 +13,7 @@ const DAY_MS = 86_400_000;
 export const esc = (s: unknown): string => String(s)
 	.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-const VIEW_LABELS: Record<View, string> = { upcoming: "upcoming", backlog: "backlog", done: "done" };
+const VIEW_LABELS: Record<View, string> = { now: "now", upcoming: "upcoming", backlog: "backlog", done: "done" };
 const SORT_LABELS: Record<Query["sort"], string> = { date: "date", title: "title", added: "recently added", hype: "hype" };
 const SORT_LABELS_DONE: Record<Query["sort"], string> = { ...SORT_LABELS, date: "finished", hype: "rating" };
 

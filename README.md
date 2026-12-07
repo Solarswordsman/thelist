@@ -63,7 +63,8 @@ In Claude Code, `/add` takes one shorthand line per entry (`Some Game, 3 stars`,
 Status is derived from the date unless set: an item is **upcoming** until its whole
 release window has passed, then **released** (it moves to the *backlog* view).
 `completed` / `dropped` send it to *done*, which is grouped by the month it was finished,
-newest first; `playing` keeps it in *backlog*.
+newest first; `playing` keeps it in *backlog* and also lists it in the
+synthetic *now* tab — what I'm currently playing / watching.
 
 ## Structure
 
@@ -80,9 +81,9 @@ newest first; `playing` keeps it in *backlog*.
 
 ## URL state
 
-Filters live in the query string so views are linkable: `?view=backlog`,
+Filters live in the query string so views are linkable: `?view=now`, `?view=backlog`,
 `?sort=title&desc=1`, `?platform=PC,PS5`, `?type=game`, `?q=zelda`. Defaults are
-omitted. Keys: `/` focuses search, `Esc` clears it, `u` / `b` / `d` switch views,
+omitted. Keys: `/` focuses search, `Esc` clears it, `n` / `u` / `b` / `d` switch views,
 `r` resets filters.
 
 ## Deploy
