@@ -411,7 +411,8 @@
 			}
 		],
 		"hype": 1,
-		"added": "2026-09-12"
+		"added": "2026-09-12",
+		"status": "playing"
 	},
 	{
 		"id": "valor-mortis",
@@ -540,7 +541,11 @@
 			}
 		],
 		"hype": 3,
-		"added": "2026-09-12"
+		"added": "2026-09-12",
+		"status": "completed",
+		"completed": "2026-11-26",
+		"rating": 10,
+		"notes": "incredible remake, game still has the sauce. wishing for a majora's mask remake next."
 	},
 	{
 		"id": "metroid-ravenous",
