@@ -183,6 +183,39 @@
 		"added": "2026-09-12"
 	},
 	{
+		"id": "frieren-season-2",
+		"type": "tv",
+		"title": "Frieren: Beyond Journey's End Season 2",
+		"date": "2026-01-16",
+		"platforms": [
+			"Crunchyroll"
+		],
+		"description": "Second season of Madhouse's adaptation of Kanehito Yamada and Tsukasa Abe's fantasy manga: the elf mage Frieren, Fern and Stark continue their journey north toward Aureole. 10 episodes.",
+		"cover": "/covers/frieren-season-2.webp",
+		"developer": "Madhouse",
+		"tags": [
+			"anime",
+			"fantasy",
+			"adventure"
+		],
+		"links": [
+			{
+				"label": "crunchyroll",
+				"url": "https://www.crunchyroll.com/news/guides/2026/1/16/frieren-season-2-watch-guide"
+			},
+			{
+				"label": "anilist",
+				"url": "https://anilist.co/anime/182255"
+			},
+			{
+				"label": "wiki",
+				"url": "https://en.wikipedia.org/wiki/Frieren"
+			}
+		],
+		"hype": 3,
+		"added": "2026-12-06"
+	},
+	{
 		"id": "mina-the-hollower",
 		"type": "game",
 		"title": "Mina the Hollower",

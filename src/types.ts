@@ -12,9 +12,11 @@ export type ItemType = typeof ITEM_TYPES[number];
 
 /**
  * Platforms I care about. "PC" is always preferred, so it's listed first; the
- * consoles I own are Switch 2 and PS5. Order here is display order.
+ * consoles I own are Switch 2 and PS5. For tv/movies a platform is where to
+ * watch it (streaming service); add services here as they come up. Order here
+ * is display order.
  */
-export const PLATFORMS = ["PC", "Switch 2", "PS5", "Xbox", "Switch", "Mobile", "Other"] as const;
+export const PLATFORMS = ["PC", "Switch 2", "PS5", "Xbox", "Switch", "Mobile", "Crunchyroll", "Other"] as const;
 export type Platform = typeof PLATFORMS[number];
 
 /**

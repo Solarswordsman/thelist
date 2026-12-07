@@ -43,7 +43,7 @@ In Claude Code, `/add` takes one shorthand line per entry (`Some Game, 3 stars`,
   "type": "game",                      // game | tv | movie | event | other
   "title": "Control: Resonant",
   "date": "2026-09-24",                // or "2026-09", "2026-Q4", "2026", "TBA"
-  "platforms": ["PC", "PS5", "Xbox"],  // PC | Switch 2 | PS5 | Xbox | Switch | Mobile | Other
+  "platforms": ["PC", "PS5", "Xbox"],  // PC | Switch 2 | PS5 | Xbox | Switch | Mobile | Crunchyroll | Other
   "exclusive": "Switch 2",             // optional; flags a console exclusive
   "description": "One or two sentences.",
   "cover": "/covers/control-resonant.webp",  // or null

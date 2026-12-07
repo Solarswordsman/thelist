@@ -35,6 +35,7 @@ against the official name and mention it).
    genre tags, and a store/official link plus a wiki link where useful. Prefer official sources.
    For Steam titles, `curl 'https://store.steampowered.com/api/storesearch/?term=<name>&cc=us&l=en'`
    gives the appid and `api/appdetails?appids=<id>` gives date/credits/blurb.
+   **Non-games** (see "TV / anime / movies" below) map the same fields differently.
 2. **Cover:** `npm run cover -- <id> <source>` writes `public/covers/<id>.webp` (640×360,
    16:9). Sources, best first:
    - `steam:<appid>` — pulls the 1232×706 store capsule via Steam's public store-browse API,
@@ -44,6 +45,8 @@ against the official name and mention it).
    - Publisher press kit / official-site key art, any size.
    - Wikipedia infobox art via `https://en.wikipedia.org/wiki/Special:FilePath/<File name>`
      (low-res, last resort; send a User-Agent when curling).
+   - TV/anime/movies: see the art notes in "TV / anime / movies" below. Posters are portrait
+     and crop badly, so look for landscape art first.
    Any aspect ratio works: the script crops to 16:9. `--fit contain` letterboxes instead (use
    it when a crop would clip the title/logo); `--position top|attention` steers the crop.
    **Accepted without asking:** upscaling from a small source and letterboxing on the dark
@@ -63,6 +66,36 @@ against the official name and mention it).
      `notes`, rendered as a `//` comment — lowercase, casual, the user's voice.
 4. If a line names something already in the list, update that entry (e.g. mark it finished)
    rather than duplicating it.
+
+## TV / anime / movies
+
+The schema is game-shaped; for other media, fill it like this:
+
+- `type: "tv"` (a season is one entry: "<Show> Season N", id `<show>-season-n`) or `"movie"`.
+- `date`: the premiere date (first episode) — a released season lands in backlog like a game.
+- `platforms`: where to watch it, i.e. the streaming service (`Crunchyroll`, …). Add a missing
+  service to `PLATFORMS` in `src/types.ts` (before `Other`) and to the README schema comment.
+  Use `Other` for broadcast-only / theatrical if nothing fits.
+- `developer`: the animation studio / production company. Leave `publisher` off unless there is
+  a clear producer; a streaming licensor is not a publisher (it's already in `platforms`).
+- `description`: what the season covers, plus episode count if known.
+- `links`: the service's page (or its official watch guide if the series page can't be
+  verified — Crunchyroll blocks curl), AniList / TMDB, and wiki.
+- **Anime facts:** AniList GraphQL needs no key and is the fastest source of truth:
+  `curl -s -X POST https://graphql.anilist.co -H 'Content-Type: application/json' -d
+  '{"query":"{Page{media(search:\"<romaji title>\",type:ANIME){id title{romaji english} startDate{year month day} episodes studios(isMain:true){nodes{name}} bannerImage coverImage{extraLarge}}}}"}'`
+  (sequel seasons are separate media, usually "<romaji> 2nd Season").
+- **Art, best first** (official key visuals are usually portrait, which crops to a sliver):
+  1. **Kitsu cover image**: wide official key-visual crops, often ~3000×1080, which centre-crop
+     to 16:9 at full res with the characters intact.
+     `curl -sg 'https://kitsu.io/api/edge/anime?filter[text]=<title>'` →
+     `data[].attributes.coverImage.original`. Check the result: `--position` if faces are
+     off-centre.
+  2. TMDB backdrops (true 16:9, 1920×1080) — the site is JS-heavy and the API needs a key,
+     so only if the image URL can be found another way.
+  3. AniList `bannerImage` (1900×400: too narrow, last resort) or the portrait
+     `coverImage` letterboxed with `--fit contain`.
+  Official sites (e.g. `*-anime.jp`) tend to sit behind Cloudflare and can't be curled.
 
 ## Finish
 
